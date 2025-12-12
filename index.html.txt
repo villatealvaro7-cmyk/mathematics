@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de matematicas fundamentales Colegio-Universitarias - Guía Completa (Estética Unificada)</title>
+    <!-- Google Fonts para una fuente más moderna y legible -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --------- Global / Fondo --------- */
+        :root{
+            --accent-1: #FF69B4; /* rosa */
+            --accent-2: #87CEEB; /* celeste */
+            --accent-3: #90EE90; /* verde menta */
+            --paper: rgba(255,255,255,0.95);
+            --soft-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%;}
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, rgba(255, 182, 193, 0.6), rgba(173, 216, 230, 0.6), rgba(144, 238, 144, 0.6), rgba(255, 255, 224, 0.6));
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            margin: 0;
+            padding: 24px;
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+        @keyframes gradientShift {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        /* sutil patrón parallax */
+        body::before{
+            content:'';
+            position:fixed;inset:0;z-index:-2;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1.5" fill="%23FFD700" opacity="0.08"/></svg>') repeat;
+            opacity:0.9;
+            transform:translateZ(0);
+            animation:float 20s ease-in-out infinite;
+        }
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+        /* --------- Contenedores --------- */
+        .container{max-width:1100px;margin:0 auto}
+        header{
+            text-align:center;margin-bottom:36px;background:var(--paper);padding:28px;border-radius:20px;box-shadow:var(--soft-shadow);position:relative;animation:slideInFromTop .9s ease-out;
+        }
+        header::before{content:'🧮';font-size:3em;position:absolute;top:-24px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
+        @keyframes slideInFromTop{from{transform:translateY(-40px);opacity:0}to{transform:translateY(0);opacity:1}}
+        @keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-8px)}60%{transform:translateX(-50%) translateY(-4px)}}
+
+        h1{color:var(--accent-1);font-size:2.6rem;margin:0;text-shadow:3px 3px 6px rgba(0,0,0,0.15);animation:textGlow 3s ease-in-out infinite alternate}
+        @keyframes textGlow{from{text-shadow:3px 3px 6px rgba(0,0,0,0.15)}to{text-shadow:3px 3px 12px rgba(255,105,180,0.45)}}
+        header p{margin-top:12px;font-size:1.05rem}
+
+        /* --------- Navegación --------- */
+        nav{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:18px 0 28px}
+        nav button{
+            background: linear-gradient(45deg, var(--accent-2), #FFB6C1);
+            color:#fff;border:none;padding:14px 26px;border-radius:30px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 15px rgba(0,0,0,0.15);position:relative;overflow:hidden;transition:all .35s ease
+        }
+        nav button i{margin-right:8px}
+        nav button::before{content:'';position:absolute;top:0;left:-120%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transition:left .5s}
+        nav button:hover::before{left:120%}
+        nav button:hover{transform:scale(1.05) rotate(1deg);box-shadow:0 10px 28px rgba(0,0,0,0.2)}
+
+        /* --------- Secciones --------- */
+        .section{display:none;animation:fadeInRotate .8s ease-out}
+        .section.active{display:block}
+        @keyframes fadeInRotate{from{opacity:0;transform:translateY(24px) rotate(-2deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+
+        /* --------- Video grid (estética aplicada) --------- */
+        .video-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;justify-items:center;margin:22px 0}
+        .video-item{background:var(--paper);border-radius:20px;padding:16px;text-align:center;box-shadow:var(--soft-shadow);position:relative;transition:all .45s;overflow:hidden;border:3px solid transparent;background-clip:padding-box;min-width:260px}
+        .video-item:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(0,0,0,0.18)}
+        .video-item h3{color:var(--accent-1);margin:8px 0 12px;font-size:1.05rem}
+        /* thumbnail box */
+        .yt-thumb{
+            width:100%;
+            height:0;
+            padding-bottom:56.25%; /* 16:9 */
+            position:relative;
+            border-radius:12px;
+            overflow:hidden;
+            background:#000;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .yt-thumb img{
+            position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;
+        }
+        .yt-play{
+            position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;
+            width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.4);cursor:pointer;
+        }
+        .yt-open{
+            position:absolute;right:10px;top:10px;z-index:6;background:rgba(255,255,255,0.9);padding:6px 8px;border-radius:8px;font-size:13px;color:#1976d2;text-decoration:none;display:flex;gap:6px;align-items:center
+        }
+        .yt-open i{font-size:14px}
+        .yt-failed{
+            position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;background:rgba(255,255,255,0.9);z-index:7;color:#c62828;font-weight:700
+        }
+        iframe{width:100%;height:100%;position:absolute;left:0;top:0;border:0}
+
+        /* --------- Recursos (Drive / Páginas) con la misma estética --------- */
+        .resource-list{max-width:1000px;margin:0 auto;background:var(--paper);padding:26px;border-radius:20px;box-shadow:var(--soft-shadow)}
+        .resource-item{margin-bottom:20px;padding:18px;border-radius:15px;border-bottom:2px solid #FFFACD;background:linear-gradient(135deg, rgba(255,250,205,0.05), rgba(255,182,193,0.03));transition:all .3s;position:relative;overflow:hidden}
+        .resource-item h3{color:var(--accent-1);margin:0 0 8px}
+        .resource-item p{margin:0 0 12px}
+        .resource-item a{color:var(--accent-2);text-decoration:none;font-weight:600;transition:all .25s}
+        .resource-item a:hover{color:#FFB6C1;transform:scale(1.05)}
+
+        .khan-button{display:inline-block;background:linear-gradient(45deg,#FFFACD,#FFB6C1);color:#333;padding:12px 22px;border-radius:15px;text-decoration:none;font-weight:700;box-shadow:0 6px 15px rgba(0,0,0,0.12);transition:all .35s}
+        .khan-button:hover{background:linear-gradient(45deg,#FFB6C1,var(--accent-2));color:#fff;transform:scale(1.05) rotate(.6deg)}
+
+        .empatico{font-style:italic;color:#222;text-align:center;margin:20px 0;font-size:1.15rem;background:rgba(255,255,255,0.85);padding:14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+        .agradecimiento{text-align:center;margin-top:40px;color:#333;font-weight:700;background:var(--paper);padding:18px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.08) }
+
+        /* --------- Footer y Back to Top --------- */
+        footer{margin-top:40px;text-align:center;padding:18px;background:var(--paper);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+        #backToTop{position:fixed;right:20px;bottom:22px;background:var(--accent-1);color:#fff;border:none;border-radius:50%;width:52px;height:52px;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.18);display:none;transition:all .25s}
+        #backToTop:hover{transform:scale(1.14);background:#FFB6C1}
+
+        /* --------- Responsive adjustments --------- */
+        @media(max-width:768px){h1{font-size:2.1rem}.video-item{padding:12px}}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Matemáticas para la vida - Guía Completa</h1>
+            <p>¡Hola Wendy! Creo en ti y en tu capacidad para aprender matemáticas. Recuerda que todo es un PROCESO, y estoy aquí para apoyarte en cada paso. ¡Se que lo lograras! 🎉</p>
+        </header>
+
+        <nav>
+            <button onclick="showSection('videos')"><i class="fas fa-video"></i> Videos</button>
+            <button onclick="showSection('drive')"><i class="fas fa-folder"></i> Drive</button>
+            <button onclick="showSection('paginas')"><i class="fas fa-globe"></i> Páginas</button>
+        </nav>
+
+        <!-- VIDEOS -->
+        <div id="videos" class="section active">
+            <h2 style="text-align:center;color:var(--accent-1);"> <i class="fas fa-play-circle"></i> Guía de Videos para aprender matematicas</h2>
+            <p style="text-align:center;max-width:900px;margin:8px auto 16px;">Cada uno de estos cursos son importantes para tu consolidación matemática — haz click en la miniatura para ver el vídeo dentro de la página.</p>
+            <div class="empatico">¡Espero te guste esta mejora! Si algún vídeo no reproduce, usa el ícono (arriba a la derecha) para abrirlo en YouTube.</div>
+
+            <div class="video-container">
+                <!-- VIDEO => data-embed = enlace embed (youtube-nocookie) ; data-youtube = id o playlist -->
+                <div class="video-item">
+                    <h3>1. Matemáticas fundamentales 0</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/-RDBMu7BreE" data-youtube="https://www.youtube.com/watch?v=-RDBMu7BreE">
+                        <img src="https://i.ytimg.com/vi/-RDBMu7BreE/hqdefault.jpg" alt="Matemáticas fundamentales 0">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/watch?v=-RDBMu7BreE" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>2. Matemáticas desde 0 — más completo</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/XkyNwe--2jw" data-youtube="https://www.youtube.com/watch?v=XkyNwe--2jw">
+                        <img src="https://i.ytimg.com/vi/XkyNwe--2jw/hqdefault.jpg" alt="Matemáticas desde 0">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/watch?v=XkyNwe--2jw" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>3. Aritmética</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/6NgEgPD82Zo" data-youtube="https://www.youtube.com/watch?v=6NgEgPD82Zo">
+                        <img src="https://i.ytimg.com/vi/6NgEgPD82Zo/hqdefault.jpg" alt="Aritmética">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/watch?v=6NgEgPD82Zo" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>4. Cómo ser bueno en matemáticas</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/NgH38iWLRSg" data-youtube="https://www.youtube.com/watch?v=NgH38iWLRSg">
+                        <img src="https://i.ytimg.com/vi/NgH38iWLRSg/hqdefault.jpg" alt="Cómo ser bueno en matemáticas">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/watch?v=NgH38iWLRSg" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>5. Mejorar lógica y pensamiento crítico</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/YO4pwpaH8Fo" data-youtube="https://www.youtube.com/watch?v=YO4pwpaH8Fo">
+                        <img src="https://i.ytimg.com/vi/YO4pwpaH8Fo/hqdefault.jpg" alt="Lógica y pensamiento crítico">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/watch?v=YO4pwpaH8Fo" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>6. Aprender matemáticas es fácil — motivación</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/brvugRQVDLM?start=753" data-youtube="https://www.youtube.com/watch?v=brvugRQVDLM&t=753s">
+                        <img src="https://i.ytimg.com/vi/brvugRQVDLM/hqdefault.jpg" alt="Motivación matemáticas">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/watch?v=brvugRQVDLM&t=753s" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>7. Curso de geometría (Playlist)</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PL9SnRnlzoyX1pEm7b8wug-dzU2cCUiEl2" data-youtube="https://www.youtube.com/playlist?list=PL9SnRnlzoyX1pEm7b8wug-dzU2cCUiEl2">
+                        <!-- playlist: uso un placeholder elegante -->
+                        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='100%25' height='100%25' fill='%23e8f7ff'/%3E%3Ctext x='50%25' y='50%25' font-size='24' text-anchor='middle' fill='%2387CEEB' font-family='Poppins, Arial, sans-serif'%3EPlaylist%20%20Geometr%C3%ADa%3C/text%3E%3C/svg%3E" alt="Playlist geometría">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/playlist?list=PL9SnRnlzoyX1pEm7b8wug-dzU2cCUiEl2" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>8. Curso de álgebra</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/HqNgDQCyl80?start=456" data-youtube="https://www.youtube.com/watch?v=HqNgDQCyl80&t=456s">
+                        <img src="https://i.ytimg.com/vi/HqNgDQCyl80/hqdefault.jpg" alt="Curso de álgebra">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/watch?v=HqNgDQCyl80&t=456s" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>9. Curso de trigonometría (Parte de playlist)</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/K9TKt9n8PTs?list=PL9SnRnlzoyX3kLYWUsrmrq0qy2Bye1JF4&index=4" data-youtube="https://www.youtube.com/watch?v=K9TKt9n8PTs&list=PL9SnRnlzoyX3kLYWUsrmrq0qy2Bye1JF4&index=4">
+                        <img src="https://i.ytimg.com/vi/K9TKt9n8PTs/hqdefault.jpg" alt="Trigonometría">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/watch?v=K9TKt9n8PTs&list=PL9SnRnlzoyX3kLYWUsrmrq0qy2Bye1JF4&index=4" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>10. Probabilidad (Playlist)</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PLeySRPnY35dEtzvR4hUhigwTCHQcxP28l" data-youtube="https://www.youtube.com/playlist?list=PLeySRPnY35dEtzvR4hUhigwTCHQcxP28l">
+                        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='100%25' height='100%25' fill='%23fff4e6'/%3E%3Ctext x='50%25' y='50%25' font-size='24' text-anchor='middle' fill='%23FFB6C1' font-family='Poppins, Arial, sans-serif'%3EPlaylist%20Probabilidad%3C/text%3E%3C/svg%3E" alt="Playlist probabilidad">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/playlist?list=PLeySRPnY35dEtzvR4hUhigwTCHQcxP28l" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <h3>11. Curso de pre-cálculo (Playlist)</h3>
+                    <div class="yt-thumb" data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PLDrYCU02ie-F3ngZ3VHIuaDl5Ay2Ly5Ik" data-youtube="https://www.youtube.com/playlist?list=PLDrYCU02ie-F3ngZ3VHIuaDl5Ay2Ly5Ik">
+                        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='100%25' height='100%25' fill='%23eafff0'/%3E%3Ctext x='50%25' y='50%25' font-size='24' text-anchor='middle' fill='%2390EE90' font-family='Poppins, Arial, sans-serif'%3EPlaylist%20Precalculo%3C/text%3E%3C/svg%3E" alt="Playlist precálculo">
+                        <div class="yt-play"><i class="fa-solid fa-play"></i></div>
+                        <a class="yt-open" href="https://www.youtube.com/playlist?list=PLDrYCU02ie-F3ngZ3VHIuaDl5Ay2Ly5Ik" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="empatico">¡Listo! Haz click en la miniatura para ver cada vídeo dentro de la página — si alguno no se reproduce, toca el ícono de YouTube para abrirlo en la plataforma.</div>
+        </div>
+
+        <!-- DRIVE -->
+        <div id="drive" class="section">
+            <div class="resource-list">
+                <h2 style="color:var(--accent-1);">Drive</h2>
+                <p>Este drive esta bastante pobre JAJAJA, sin embargo pretendo que practiques mas con el apartado de paginas que tienen un modelo de aprendizaje impresionante</p>
+
+                <div class="resource-item">
+                    <h3>Documentos de Matemáticas</h3>
+                    <p>Link del drive mas pobre, apenas encontraras algo de electronica muy bueno, ejercicios y cursos en ingles</p>
+                    <a href="https://drive.google.com/drive/folders/1_VdDw0sd8c6z7kVERKYsE3A9qdAKNdmt?usp=drive_link" target="_blank">Ver en Google Drive</a>
+                </div>
+
+                <div class="resource-item">
+                    <h3>Apuntes de práctica y ejercicios</h3>
+                    <p>Hojas de ejercicios descargables, resúmenes y soluciones paso a paso para practicar.</p>
+                    <a href="#">Descargar paquete de ejercicios (placeholder)</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGINAS -->
+        <div id="paginas" class="section">
+            <div class="resource-list">
+                <h2 style="color:var(--accent-1);">Páginas Web Útiles</h2>
+                <p>Estas plataformas son perfectas si deseas poner a prueba o reforzar tu conocimiento, KHAN ACADEMY LA MEJOR </p>
+
+                <div class="empatico">Se que puedes hacerlo, confia en ti .</div>
+
+                <div class="resource-item">
+                    <h3>Khan Academy</h3>
+                    <p>Una plataforma gratuita llena de lecciones interactivas y ejercicios que te harán sentir lista. Perfecta para ingeniería electrónica, con cursos personalizados.</p>
+                    <a href="https://es.khanacademy.org/" target="_blank" class="khan-button">¡Visita Khan Academy y comienza tu aventura!</a>
+                </div>
+
+                <div class="resource-item">
+                    <h3>Math LibreTexts</h3>
+                    <p>Una biblioteca abierta con libros, ejercicios y aplicaciones reales. Ideal para conectar la teoría con la práctica.</p>
+                    <a href="https://math.libretexts.org/Bookshelves" target="_blank">Visitar Math LibreTexts</a>
+                </div>
+
+                <div class="resource-item">
+                    <h3>IXL</h3>
+                    <p>Ejercicios adaptativos desde lo más básico. Útil para repasar y fortalecer tus conocimientos.</p>
+                    <a href="https://la.ixl.com/" target="_blank">Visitar IXL</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="agradecimiento">¡Un agradecimiento inmenso al creador de esta página por su dedicación y amor al compartir conocimientos! Gracias por hacer que el aprendizaje sea accesible y divertido para todos nosotros. ¡Eres un héroe Alvaro Villate!</div>
+
+        <footer>Hecho con ❤️ para quien aprende matematicas, no olvides que podras contar con mi en cualquier situación te valoro y te agradezco por ayudarme hacia el criterio de mi personalidad, eres inolvidable(literalmente)</footer>
+
+    </div>
+
+    <button id="backToTop" title="Volver arriba">↑</button>
+
+    <script>
+        function showSection(sectionId){
+            document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({top:0,behavior:'smooth'});
+        }
+
+        // Back to top botón
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', ()=>{ if(window.scrollY>300) backBtn.style.display='block'; else backBtn.style.display='none'; });
+        backBtn.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+        // habilitar navegación por hash
+        if(location.hash){
+            const id = location.hash.replace('#','');
+            if(document.getElementById(id)) showSection(id);
+        }
+
+        /* ========= Thumbnail -> cargar iframe al click ========== */
+        document.addEventListener('DOMContentLoaded', ()=>{
+            const thumbs = document.querySelectorAll('.yt-thumb');
+            thumbs.forEach(el=>{
+                // click en play o en la caja
+                el.addEventListener('click', function(evt){
+                    // si se clickeó el enlace de YouTube (yt-open), no reemplazamos
+                    if(evt.target.closest('.yt-open')) return;
+                    loadIframe(this);
+                });
+                // también permitir click en el play específico
+                const playBtn = el.querySelector('.yt-play');
+                if(playBtn) playBtn.addEventListener('click', function(e){
+                    e.stopPropagation();
+                    loadIframe(this.closest('.yt-thumb'));
+                });
+            });
+        });
+
+        function loadIframe(thumb){
+            // Si ya se cargó, no hacer nada
+            if(thumb.dataset.loaded === '1') return;
+            const embed = thumb.dataset.embed;
+            if(!embed) return;
+            // construir iframe
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'absolute';
+            wrapper.style.inset = '0';
+            wrapper.style.width = '100%';
+            wrapper.style.height = '100%';
+            wrapper.style.zIndex = '4';
+            const iframe = document.createElement('iframe');
+            iframe.src = embed + (embed.indexOf('?') === -1 ? '?rel=0' : '&rel=0');
+            iframe.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            iframe.setAttribute('allowfullscreen','');
+            // cuando carga, marcamos como cargado
+            iframe.addEventListener('load', ()=>{
+                thumb.dataset.loaded = '1';
+            });
+            // insertar y quitar miniaturas
+            wrapper.appendChild(iframe);
+            // limpiar hijos visuales excepto el .yt-open (link)
+            const openLink = thumb.querySelector('.yt-open');
+            thumb.innerHTML = ''; // limpia thumbnail
+            if(openLink) thumb.appendChild(openLink); // reinyecta el link al top
+            thumb.appendChild(wrapper);
+        }
+    </script>
+</body>
+</html>
